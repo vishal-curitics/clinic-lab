@@ -34,5 +34,13 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'nppes' => [
+        'base_url' => env(
+            'NPPES_BASE_URL',
+            'https://npiregistry.cms.hhs.gov/api/'
+        ),
+
+        'stale_days' => 7,
+    ],
 
 ];

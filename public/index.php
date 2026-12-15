@@ -11,9 +11,14 @@ if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php'))
 }
 
 // Register the Composer autoloader...
+// It allows you to use PHP classes without manually including every class file.
 require __DIR__.'/../vendor/autoload.php';
 
 // Bootstrap Laravel and handle the request...
+// This performs three operations:
+// 1. Loads bootstrap/app.php.
+// 2. Captures the incoming HTTP request.
+// 3. Passes the request to Laravel for processing.
 /** @var Application $app */
 $app = require_once __DIR__.'/../bootstrap/app.php';
 

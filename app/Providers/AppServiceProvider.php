@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Contracts\RiskScoreCalculator;
+use App\Services\HccCalculator;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,8 +13,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(RiskScoreCalculator::class, HccCalculator::class);
     }
+    // public function register(): void
+    // {
+    //     //
+    // }
 
     /**
      * Bootstrap any application services.
