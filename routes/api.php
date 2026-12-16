@@ -11,8 +11,7 @@ Route::get(
     [RiskScoreController::class, 'show']
 )->name('members.risk-score');
 
-
-Route::get('health', function(): JsonResponse {
+Route::get('health', function (): JsonResponse {
     DB::select('select 1');
 
     return response()->json([
