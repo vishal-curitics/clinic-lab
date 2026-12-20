@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Contracts\RiskScoreCalculator;
 use App\Services\HccCalculator;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -25,6 +26,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Model::preventSilentlyDiscardingAttributes(! app()->isProduction());
     }
 }
