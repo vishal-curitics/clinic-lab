@@ -78,7 +78,7 @@ class Member extends Model
     }
     public function encounters(): HasMany
     {
-        return this->hasMany(Encounter::class);
+        return $this->hasMany(Encounter::class);
     }
 
 }
