@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Contracts\RiskScoreCalculator;
+use App\Services\HccCalculator;
 
 class RiskServiceProvider extends ServiceProvider
 {

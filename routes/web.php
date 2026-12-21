@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MemberListController;
 use App\Http\Controllers\ProviderController;
 use App\Models\Member;
 use Illuminate\Support\Facades\Route;
@@ -67,3 +68,5 @@ Route::get('/config-test', function () {
         'using_config' => config('app.name'),
     ];
 });
+
+Route::get('/members', MemberListController::class)->name('members.index');
