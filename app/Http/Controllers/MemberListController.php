@@ -14,7 +14,7 @@ final class MemberListController extends Controller
         $members = Member::query()
             ->with('tenant')
             ->withCount('encounters')
-            ->withMax('encounters','service_date')
+            ->withMax('encounters', 'service_date')
             ->orderBy('last_name')
             ->paginate(50);
 

@@ -15,7 +15,7 @@ class EncounterDiagnosis extends Pivot
     public $incrementing = true;
 
     protected $fillable = ['encounter_id', 'diagnosis_id', 'is_primary'];
-    
+
     public function casts(): array
     {
         return [
@@ -23,7 +23,7 @@ class EncounterDiagnosis extends Pivot
         ];
     }
 
-    public function encounter(): BeolngsTo
+    public function encounter(): BelongsTo
     {
         return $this->belongsTo(Encounter::class);
     }
@@ -32,5 +32,4 @@ class EncounterDiagnosis extends Pivot
     {
         return $this->belongsTo(Diagnosis::class);
     }
-
 }

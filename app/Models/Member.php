@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\MemberStatus;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,19 +10,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Member extends Model
 {
-    
     use HasFactory;
     use SoftDeletes;
+
     protected $fillable = [
         'mrn',
         'first_name',
         'last_name',
         'dob',
         'status',
-        'meta'
+        'meta',
     ];
 
     protected function casts(): array
@@ -42,7 +42,6 @@ class Member extends Model
         });
     }
 
-
     public function getRouteKeyName(): string
     {
         return 'uuid';
@@ -57,11 +56,12 @@ class Member extends Model
     {
         return $this->hasManyThrough(EncounterDiagnosis::class, Encounter::class);
     }
-
-    public function fullName(): Attribute
+    /** @return Attribute<string, never> */
+    protected function fullName(): Attribute
     {
-        return Attribute::get(fn() : string => trim("{$this->first_name} {$this->last_name}"));
+        return Attribute::get(fn (): string => trim("{$this->first_name} {$this->last_name}"));
     }
+
 
     protected function mrn(): Attribute
     {
@@ -73,12 +73,12 @@ class Member extends Model
         return [
             'first_name' => ['required', 'string'],
             'last_name' => ['required', 'string'],
-            'dob' => ['nullable', 'date']
+            'dob' => ['nullable', 'date'],
         ];
     }
+
     public function encounters(): HasMany
     {
         return $this->hasMany(Encounter::class);
     }
-
 }

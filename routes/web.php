@@ -1,10 +1,9 @@
 <?php
 
+use App\Http\Controllers\MemberListController;
 use App\Http\Controllers\ProviderController;
 use App\Models\Member;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MemberListController;
-
 
 Route::get('/', function () {
     return view('welcome');

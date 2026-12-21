@@ -7,11 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-
-
 class Provider extends Model
 {
-    use HasFactory;                                       
+    use HasFactory;
+
     protected $fillable = ['npi', 'first_name', 'last_name', 'speciality', 'is_active'];
 
     public function casts(): array
@@ -20,6 +19,7 @@ class Provider extends Model
             'is_active' => 'boolean',
         ];
     }
+
     public function tenant(): BelongsTo
     {
         return $this->belongsTo(Tenant::class);

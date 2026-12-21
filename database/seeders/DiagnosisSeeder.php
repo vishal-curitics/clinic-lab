@@ -2,16 +2,15 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Diagnosis;
+use Illuminate\Database\Seeder;
 
 class DiagnosisSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
-     private const CODES = [
+    private const CODES = [
         'E11.9' => 'Type 2 diabetes mellitus without complications',
         'I10' => 'Essential (primary) hypertension',
         'N18.3' => 'Chronic kidney disease, stage 3',

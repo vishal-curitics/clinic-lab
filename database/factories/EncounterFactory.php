@@ -8,6 +8,7 @@ use App\Models\Member;
 use App\Models\Provider;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
+
 /**
  * @extends Factory<Encounter>
  */
@@ -18,7 +19,7 @@ class EncounterFactory extends Factory
      *
      * @return array<string, mixed>
      */
-      public function definition(): array
+    public function definition(): array
     {
         return [
             'tenant_id' => Tenant::factory(),

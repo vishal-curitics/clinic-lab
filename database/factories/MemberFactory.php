@@ -7,7 +7,6 @@ use App\Models\Member;
 use App\Models\Tenant;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-
 /**
  * @extends Factory<Member>
  */
@@ -33,10 +32,11 @@ class MemberFactory extends Factory
 
     public function deceased(): static
     {
-        return $this->state(fn(array $attributes) => [
+        return $this->state(fn (array $attributes) => [
             'status' => MemberStatus::DECEASED,
         ]);
     }
+
     public function spanishSpeaking(): static
     {
         return $this->state(fn (array $attributes) => [
@@ -46,5 +46,4 @@ class MemberFactory extends Factory
             ],
         ]);
     }
-
 }

@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\DiagnosisFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Diagnosis extends Model
 {
-    /** @use HasFactory<\Database\Factories\DiagnosisFactory> */
+    /** @use HasFactory<DiagnosisFactory> */
     use HasFactory;
 
     protected $table = 'diagnoses';
