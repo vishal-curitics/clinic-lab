@@ -18,4 +18,11 @@ final class DateHelper
 
         return Carbon::parse($date)->format('m/d/Y');
     }
+    private const DISPLAY_TIMEZONE = 'America/New_York';
+
+    public static function formatDateTime(?CarbonInterface $date): string
+    {
+        return $date?->copy()->setTimezone(self::DISPLAY_TIMEZONE)->format('m/d/Y g:i A') ?? '—';
+    }
+
 }
