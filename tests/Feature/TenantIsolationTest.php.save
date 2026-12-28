@@ -1,0 +1,116 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Member;
+use App\Models\Tenant;
+use App\Models\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Tests\TestCase;
+
+class TenantIsolationTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    private Tenant $tenantA;
+    private Tenant $tenantB;
+
+    private User $userA;
+
+    private Member $memberA;
+    private Member $memberB;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->tenantA = Tenant::factory()->create();
+        $this->tenantB = Tenant::factory()->create();
+
+        $this->userA = User::factory()
+            ->for($this->tenantA)
+            ->create();
+
+        // Create members before login.
+        $this->memberA = Member::factory()
+            ->for($this->tenantA)
+            ->create();
+
+        $this->memberB = Member::factory()
+            ->for($this->tenantB)
+            ->create();
+    }
+    public function test_example(): void
+    {
+        $this->assertTrue(true);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+q
+\q
+/q
+
+
+exit
+

@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\MemberListController;
 use App\Http\Controllers\ProviderController;
+
+use App\Http\Controllers\MemberController;
 use App\Models\Member;
 use Illuminate\Support\Facades\Route;
 
@@ -70,3 +72,6 @@ Route::get('/config-test', function () {
 });
 
 Route::get('/members', MemberListController::class)->name('members.index');
+Route::get('/members/{member}', [MemberController::class, 'show'])
+    ->middleware('auth')
+    ->name('members.show');

@@ -8,12 +8,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Models\Note;
+use App\Models\Concerns\BelongsToTenant;
+
 
 class Member extends Model
 {
+    // use BelongsToTenant;
     use HasFactory;
     use SoftDeletes;
 
@@ -22,8 +27,8 @@ class Member extends Model
         'first_name',
         'last_name',
         'dob',
-        'status',
-        'meta',
+        // 'status',
+        // 'meta',
     ];
 
     protected function casts(): array
@@ -80,5 +85,10 @@ class Member extends Model
     public function encounters(): HasMany
     {
         return $this->hasMany(Encounter::class);
+    }
+
+    public function notes(): MorphMany
+    {
+        return $this->morphMany(Note::class, 'notable');
     }
 }

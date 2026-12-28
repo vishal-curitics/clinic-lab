@@ -1,0 +1,23 @@
+[90m= [39m[34;4mApp\Models\Note[39;24m {#8869
+    [34mbody[39m: [32m"[39m[32mPrefers morning calls.[39m[32m"[39m,
+    [34mnotable_id[39m: [35m1[39m,
+    [34mnotable_type[39m: [32m"[39m[32mmember[39m[32m"[39m,
+    [34mtenant_id[39m: [35m1[39m,
+    [34mupdated_at[39m: [32m"[39m[32m2026-12-26 18:40:45[39m[32m"[39m,
+    [34mcreated_at[39m: [32m"[39m[32m2026-12-26 18:40:45[39m[32m"[39m,
+    [34mid[39m: [35m1[39m,
+    [34mnotable[39m: [34;4mApp\Models\Member[39;24m {#8838
+      [34mid[39m: [35m1[39m,
+      [34muuid[39m: [32m"[39m[32m2aba227e-5cbe-4286-9813-ae765254863a[39m[32m"[39m,
+      [34mtenant_id[39m: [35m1[39m,
+      [34mmrn[39m: [32m"[39m[32mMRN-547648[39m[32m"[39m,
+      [34mfirst_name[39m: [32m"[39m[32mMelody[39m[32m"[39m,
+      [34mlast_name[39m: [32m"[39m[32mSchmeler[39m[32m"[39m,
+      [34mdob[39m: [32m"[39m[32m1999-04-12[39m[32m"[39m,
+      [34mstatus[39m: [32m"[39m[32mactive[39m[32m"[39m,
+      [34mmeta[39m: [32m"[39m[32m{[39m\"[32mlanguage[39m\"[32m: [39m\"[32men[39m\"[32m}[39m[32m"[39m,
+      [34mcreated_at[39m: [32m"[39m[32m2026-12-20 19:21:09[39m[32m"[39m,
+      [34mupdated_at[39m: [32m"[39m[32m2026-12-20 19:21:09[39m[32m"[39m,
+      [34mdeleted_at[39m: [36mnull[39m,
+    },
+  }
