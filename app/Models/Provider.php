@@ -6,9 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\Concerns\BelongsToTenant;
+
 
 class Provider extends Model
 {
+    use BelongsToTenant;
     use HasFactory;
 
     protected $fillable = ['npi', 'first_name', 'last_name', 'speciality', 'is_active'];

@@ -9,10 +9,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Note;
+use App\Models\Concerns\BelongsToTenant;
+use App\Observers\EncounterObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 
+#[ObservedBy(EncounterObserver::class)]
 class Encounter extends Model
 {
+    use BelongsToTenant;
     use HasFactory;
     use SoftDeletes;
 
@@ -55,5 +62,9 @@ class Encounter extends Model
     {
         // TODO: whereBetween on the table-qualified service_date, using toDateString()
         return $query->whereBetween('service_date', [$from->toDateString(), $to->toDateString()]);
+    }
+    public function notes(): MorphMany
+    {
+        return $this->morphMany(Note::class, 'notable');
     }
 }
